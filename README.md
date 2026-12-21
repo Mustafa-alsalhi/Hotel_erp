@@ -1,76 +1,151 @@
-# HotelPro — Enterprise Hotel Management System
+<div align="center">
 
-HotelPro is a full-stack, enterprise-grade Hotel & Hospitality Management System built from scratch with **ASP.NET Core 10 Web API**, **Clean Architecture**, **Entity Framework Core 10**, **Microsoft SQL Server**, and **React 19 + TypeScript + Material UI**.
+# 🏨 HotelPro — Enterprise Hotel & Hospitality ERP
 
-## Key Features
+**A Full-Stack, Production-Grade Hospitality Management Platform Built for Modern Hotels, Resorts & Hospitality Groups**
 
-- **Security & RBAC**: ASP.NET Core Identity, JWT Bearer Authentication, Refresh Token Rotation with Reuse Detection & Token Family Revocation, Account Lockout, 9 Roles, and 70+ granular permissions enforced server-side via `[HasPermission]`.
-- **Executive Dashboard**: Real-time KPIs computed from SQL Server (excluding `OutOfService` rooms from occupancy rate), 6-month Revenue vs. Expenses chart, recent reservations, and low-stock alerts.
-- **Room Management**: Room Types, Rooms, Amenities, Table/Cards/Interactive **Floor Map** views, and operational status tracking (`Available`, `Occupied`, `Reserved`, `Cleaning`, `Maintenance`, `OutOfService`).
-- **Reservations & Double-Booking Prevention**: Multi-room reservations, `IsolationLevel.Serializable` transactions, overlapping date checks, and locked-in `DailyReservationRate` snapshots.
-- **Dynamic Pricing**: Rate Plans (percentage/fixed discounts, weekend multipliers, long-stay discounts), Seasonal Rates, and instant Price Quote calculator.
-- **Booking Calendar**: Interactive Day / Week / Month views across all rooms.
-- **Front Desk**: Today's Arrivals & Departures, Check-In with ID verification & security deposit, Check-Out with automatic Housekeeping task creation.
-- **Guest Services, Housekeeping & Maintenance**: Service catalog & requests billed to invoices, Housekeeping tasks synced with room readiness, Maintenance requests with `OutOfService` control.
-- **Billing & Financial Integrity**: Invoices, Payments with `IdempotencyKey` duplicate prevention, immutable `PaymentReversal` records, Revenue tracking, and Expense approvals.
-- **HR & Inventory/Procurement**: Departments, Employees, Attendance, Leave Requests, Inventory Items, Suppliers, Purchase Orders, and mandatory `StockTransaction` ledger preventing negative stock.
-- **Reports & Bilingual UI**: 11 operational & financial reports with UTF-8 CSV export, full **English (LTR) & Arabic (RTL)** support via `i18next`.
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-0F2540?style=for-the-badge&logo=dotnet&logoColor=white)](https://learn.microsoft.com/aspnet/core)
+[![Entity Framework Core](https://img.shields.io/badge/EF_Core-10-512BD4?style=for-the-badge)](https://learn.microsoft.com/ef/core)
+[![SQL Server](https://img.shields.io/badge/SQL_Server-Enterprise-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![React](https://img.shields.io/badge/React-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Material UI](https://img.shields.io/badge/Material_UI-Enterprise_Theme-007FFF?style=for-the-badge&logo=mui&logoColor=white)](https://mui.com/)
+[![Bilingual](https://img.shields.io/badge/i18n-English_LTR_%7C_Arabic_RTL-C9A227?style=for-the-badge)](https://www.i18next.com/)
 
-## Technology Stack
+</div>
 
-- **Backend**: ASP.NET Core 10, C#, Clean Architecture, EF Core 10, SQL Server, ASP.NET Core Identity, JWT Bearer, FluentValidation, Serilog, Swashbuckle/Swagger, xUnit, `WebApplicationFactory`.
-- **Frontend**: React, TypeScript, Vite, Material UI (MUI), React Router, TanStack Query, Zustand, Axios, React Hook Form, Zod, i18next, Recharts, Lucide React, Day.js.
+---
 
-## Project Structure
+## Executive Overview
+
+**HotelPro** is an end-to-end **Enterprise Resource Planning (ERP) & Property Management System (PMS)** engineered for hospitality businesses that demand **operational precision, financial integrity, and strict security governance**.
+
+Unlike prototype dashboards or CRUD templates, HotelPro enforces real-world hospitality business rules at the database and API layers—preventing double-bookings under concurrency, protecting financial ledgers with idempotent payment processing and immutable reversals, synchronizing room readiness across Front Desk, Housekeeping, and Maintenance, and delivering executive analytics in real time.
+
+---
+
+## Why Hospitality Enterprises Choose HotelPro
+
+| Enterprise Pillar | How HotelPro Delivers |
+| :--- | :--- |
+| **🔒 Zero Double-Booking Guarantee** | Critical reservation writes execute inside `IsolationLevel.Serializable` SQL Server transactions with overlap verification, `RowVersion` optimistic concurrency, and locked-in `DailyReservationRate` snapshots. |
+| **💳 Audit-Ready Financial Integrity** | Payments enforce `IdempotencyKey` deduplication to prevent double-charging. Refunds/corrections never mutate historical records—every reversal creates an immutable `PaymentReversal` audit trail. |
+| **🛡️ Granular Server-Side RBAC** | 9 specialized hospitality roles and 70+ permissions enforced directly on every API endpoint (`[HasPermission]`), backed by JWT Bearer auth, **Refresh Token Rotation**, **Reuse Detection** (automatic token-family revocation), and account lockout. |
+| **🔄 Unified Operational Lifecycle** | Front Desk `Check-Out` automatically transitions rooms to `Cleaning` and dispatches Housekeeping tasks; Maintenance requests can lock rooms as `OutOfService` and exclude them from occupancy KPI denominators. |
+| **📦 Controlled Inventory Ledger** | Stock levels can only change via `StockTransaction` records inside serializable transactions—blocking negative stock withdrawals and triggering automated low-stock notifications. |
+| **🌍 Native Bilingual (EN / AR)** | Instant switching between **English (LTR)** and **Arabic (RTL)** powered by `i18next` and `stylis-plugin-rtl`, with full directional mirroring across navigation, forms, and data tables. |
+
+---
+
+## Complete 19-Module Suite
+
+<details open>
+<summary><strong>Explore All Integrated Modules</strong></summary>
+
+1. **Executive Dashboard** — Live occupancy rate (excluding `OutOfService` rooms), room status distribution, 6-month Revenue vs. Expenses Recharts analytics, recent reservations, and low-stock alerts.
+2. **Room & Floor Map Management** — Table, Cards, and interactive **Floor Map** views with real-time status tracking (`Available`, `Occupied`, `Reserved`, `Cleaning`, `Maintenance`, `OutOfService`).
+3. **Dynamic Pricing Engine** — Rate plans (percentage/fixed discounts, weekend multipliers, long-stay discounts), seasonal rate overrides, and instant price quote calculation.
+4. **Reservations & Concurrency Control** — Multi-room bookings, guest linking, status history audit, and double-booking prevention.
+5. **Interactive Booking Calendar** — Day, Week, and Month timeline views across all rooms.
+6. **Front Desk Operations** — Today's Arrivals & Departures, ID verification, security deposits, Check-In, and Check-Out.
+7. **Guest Directory & Privacy** — Guest profiles, VIP tagging, and permission-gated access to sensitive identity fields.
+8. **Guest Services** — Service catalog and service requests with direct invoice billing.
+9. **Housekeeping** — Priority-based cleaning tasks synchronized with room availability.
+10. **Maintenance** — Issue reporting, technician assignment, `OutOfService` room locking, and resolution workflows.
+11. **Billing & Invoicing** — Automated reservation invoicing, itemized charges, tax calculation, and balance tracking.
+12. **Payments & Reversals** — Idempotent payment recording (`Cash`, `Card`, `BankTransfer`, `Other`) and audited reversals.
+13. **Expenses & Finance** — Categorized expenses, approval workflows, revenue ledger, and net financial summaries.
+14. **Human Resources** — Departments, employee directory, attendance tracking, and leave request approvals.
+15. **Inventory Management** — Categories, SKUs, minimum stock alerts, and immutable `StockTransaction` history.
+16. **Procurement & Suppliers** — Supplier management, purchase orders, and automated stock receipting.
+17. **Notifications Center** — Real-time unread counter and alerts for bookings, arrivals, housekeeping, maintenance, and low stock.
+18. **Reports & CSV Export** — 11 operational & financial reports with filtering, pagination, and UTF-8 CSV export.
+19. **Users, Roles, Permissions & Audit Logs** — Full user lifecycle, dynamic role-permission matrix editor, and security audit trail.
+
+</details>
+
+---
+
+## Architecture & Technology Stack
+
+HotelPro strictly adheres to **Clean Architecture** with clear separation of concerns:
 
 ```
 HotelPro/
 ├── backend/
-│   ├── HotelPro.Domain/          # Entities, Enums, Exceptions, RoleNames, PermissionsCatalog
-│   ├── HotelPro.Application/     # DTOs, Service Interfaces, Validators, Pagination
+│   ├── HotelPro.Domain/          # Core Entities, Enums, Exceptions, RoleNames, PermissionsCatalog
+│   ├── HotelPro.Application/     # DTOs, Service Interfaces, FluentValidation, Pagination
 │   ├── HotelPro.Infrastructure/  # ApplicationDbContext, Fluent API, Migrations, Services, DbInitializer
-│   ├── HotelPro.API/             # Controllers, Middleware, Authorization, Program.cs
-│   └── HotelPro.Tests/           # xUnit + WebApplicationFactory Integration Tests
+│   ├── HotelPro.API/             # REST Controllers, GlobalExceptionHandlerMiddleware, RBAC Policies, Swagger
+│   └── HotelPro.Tests/           # xUnit + WebApplicationFactory Integration Tests (SQL Server LocalDB)
 ├── frontend/
-│   └── hotelpro-react/           # React + TypeScript + Vite + MUI + i18next
-└── docs/                         # Architecture, Database ERD, API, Security, User Guide
+│   └── hotelpro-react/           # React, TypeScript, Vite, MUI, TanStack Query, Zustand, Zod, i18next, Recharts
+└── docs/                         # Architecture, Database ERD, API Reference, Security & User Guides
 ```
 
-## Setup & Running
+### Technology Stack
 
-### 1. Backend (ASP.NET Core 10 + SQL Server)
+- **Backend**: ASP.NET Core 10 Web API, C#, Entity Framework Core 10, Microsoft SQL Server, ASP.NET Core Identity, JWT Bearer Authentication, FluentValidation, Serilog, Swashbuckle (OpenAPI/Swagger), xUnit, `Microsoft.AspNetCore.Mvc.Testing`.
+- **Frontend**: React, TypeScript, Vite, Material UI (MUI), Emotion (`stylis-plugin-rtl`), React Router, TanStack Query, Zustand, Axios (with automatic refresh token rotation), React Hook Form, Zod, i18next, Recharts, Lucide React, Day.js.
+
+---
+
+## Quick Start
+
+### Prerequisites
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Microsoft SQL Server / SQL Server LocalDB (`(localdb)\MSSQLLocalDB`)
+- [Node.js 20+](https://nodejs.org/) & npm
+
+### 1. Start the Backend API
 ```powershell
-cd backend
-dotnet restore
-dotnet ef database update --project HotelPro.Infrastructure --startup-project HotelPro.API
-dotnet run --project HotelPro.API
+cd backend/HotelPro.API
+dotnet run
 ```
-Swagger UI is available in Development at `/swagger`.
+On first startup in `Development`, Entity Framework Core automatically applies migrations to `HotelProEnterpriseDb` and seeds realistic operational & financial data via [`DbInitializer.cs`](backend/HotelPro.Infrastructure/Persistence/DbInitializer.cs).
+- **API Base URL**: `http://localhost:5150`
+- **Swagger UI**: `http://localhost:5150/swagger`
 
-### 2. Frontend (React + TypeScript)
+### 2. Start the React Frontend
 ```powershell
 cd frontend/hotelpro-react
 npm install
 npm run dev
 ```
+- **Web App URL**: `http://localhost:5173`
 
-### 3. Running Tests
+### 3. Run Integration Tests
 ```powershell
 dotnet test backend/HotelPro.Tests/HotelPro.Tests.csproj
 ```
+The xUnit + `WebApplicationFactory` test suite verifies authentication, refresh token reuse detection, RBAC enforcement, double-booking prevention, idempotent payments & reversals, negative-stock protection, dashboard KPIs, and CSV report exports against SQL Server LocalDB.
 
-## Development Demo Accounts (Password: `HotelPro@2026!`)
+---
 
-| Role | Email |
-|---|---|
-| SuperAdmin | `superadmin@hotelpro.com` |
-| HotelManager | `manager@hotelpro.com` |
-| Receptionist | `reception@hotelpro.com` |
-| Accountant | `accountant@hotelpro.com` |
-| HousekeepingSupervisor | `hk.supervisor@hotelpro.com` |
-| HousekeepingStaff | `hk.staff@hotelpro.com` |
-| MaintenanceManager | `maint.manager@hotelpro.com` |
-| MaintenanceTechnician | `maint.tech@hotelpro.com` |
-| ServiceStaff | `service@hotelpro.com` |
+## Development Demo Accounts
 
-> **Security Note**: Demo accounts and `DbInitializer` run **only** when `ASPNETCORE_ENVIRONMENT=Development`. Production secrets (`Jwt:SecretKey`, connection strings) must be provided via Environment Variables or User Secrets.
+> **Security Notice**: Demo accounts and `DbInitializer` execute **only** when `ASPNETCORE_ENVIRONMENT=Development`. Production deployments must configure `Jwt:SecretKey` and database connection strings via Environment Variables or User Secrets.
+
+All development accounts share the password **`HotelPro@2026!`** (and can be quick-filled directly from the Login screen):
+
+| Role | Email | Primary Scope |
+| :--- | :--- | :--- |
+| **SuperAdmin** | `superadmin@hotelpro.com` | Full system & permission matrix administration |
+| **HotelManager** | `manager@hotelpro.com` | Executive operations, finance, HR, inventory & reports |
+| **Receptionist** | `reception@hotelpro.com` | Reservations, guests, front desk Check-In/Out & billing |
+| **Accountant** | `accountant@hotelpro.com` | Invoices, payments, reversals, expenses & financial reports |
+| **HousekeepingSupervisor** | `hk.supervisor@hotelpro.com` | Housekeeping task assignment & room readiness |
+| **HousekeepingStaff** | `hk.staff@hotelpro.com` | Room cleaning execution |
+| **MaintenanceManager** | `maint.manager@hotelpro.com` | Maintenance dispatch, `OutOfService` control & closure |
+| **MaintenanceTechnician** | `maint.tech@hotelpro.com` | Maintenance ticket execution |
+| **ServiceStaff** | `service@hotelpro.com` | Guest service fulfillment |
+
+---
+
+## Documentation
+
+- [System Architecture](docs/Architecture/ARCHITECTURE.md)
+- [Database Design & ERD](docs/Database/DATABASE_ERD.md)
+- [API Reference](docs/API/API_REFERENCE.md)
+- [Roles & Permissions (RBAC)](docs/Security/ROLES_AND_PERMISSIONS.md)
+- [Installation & User Guide](docs/UserGuide/USER_AND_INSTALL_GUIDE.md)
