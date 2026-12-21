@@ -1,0 +1,33 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+*.trx
+*.coverage
+
+# User Secrets & Environment
+secrets.json
+.env
+.env.local
+.env.*.local
+appsettings.Development.json.bak
+appsettings.Production.json
+
+# Logs
+logs/
+*.log
+
+# Node / React / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
